@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form</title>
+</head>
+<body>
+    <form action="#" method="post" th:action="@{/formSubmit}" th:object="${formInfo}"> 
+
+        <label>Nombre: </label>
+        <input type="text" id="nombre" th:field="*{nombre}" required>
+        <span th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></span></br>
+
+        <label>Edad: </label>
+        <input type="number" id="edad" th:field="*{edad}" required>
+        <span th:if="${#fields.hasErrors('edad')}" th:errors="*{edad}"></span></br>
+
+        <label>Opcion: </label><br/>
+        <input type="radio" value="1" th:field="*{opcion}" required>Yeah<br/>
+        <input type="radio" value="2" th:field="*{opcion}" required>Perdonen<br/>
+        <input type="radio" value="3" th:field="*{opcion}" required>Kamehameha<br/>
+        <span th:if="${#fields.hasErrors('opcion')}" th:errors="*{opcion}"></span></br>
+
+        <label>Acepto Condiciones: </label>
+        <input type="checkbox" id="aceptoCondiciones" th:field="*{aceptoCondiciones}" required>
+        <span th:if="${#fields.hasErrors('aceptoCondiciones')}" th:errors="*{aceptoCondiciones}"></span></br>
+
+        <input type="submit" value="Enviar">
+        
+    </form>
+
+</body>
+</html>
